@@ -1,0 +1,12 @@
+{
+  "luci-app-intranet-host": {
+    "description": "Grant UCI access for intranet host app",
+    "read": {
+      "uci": [ "intranet_host" ]
+    },
+    "write": {
+      "uci": [ "intranet_host" ]
+    }
+  }
+}
+

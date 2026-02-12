@@ -1,0 +1,12 @@
+#!/bin/sh
+# create default config if missing
+
+[ -f /etc/config/intranet_host ] || cat > /etc/config/intranet_host <<'EOF'
+config intranet_host 'config'
+	option enabled '0'
+	option apply_to_dnsmasq '0'
+	option output_file '/tmp/hosts/intranet_host.hosts'
+EOF
+
+exit 0
+

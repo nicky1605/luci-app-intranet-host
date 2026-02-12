@@ -1,0 +1,13 @@
+config intranet_host 'config'
+	option enabled '0'
+	option apply_to_dnsmasq '0'
+	option output_file '/tmp/hosts/intranet_host.hosts'
+
+# 每个主机一段
+# config host
+# 	option enabled '1'
+# 	option name 'nas'
+# 	option mac 'AA:BB:CC:DD:EE:FF'
+# 	option ip '192.168.1.10'
+# 	option note 'storage'
+
