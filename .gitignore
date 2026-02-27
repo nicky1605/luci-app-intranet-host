@@ -1,0 +1,13 @@
+# editor junk
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# build artifacts
+*.ipk
+*.apk
+*.deb
+*.tar.gz
+*.zip

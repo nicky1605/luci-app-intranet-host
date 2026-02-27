@@ -1,0 +1,53 @@
+#!/bin/sh /etc/rc.common
+START=95
+
+CONFIG="intranet_host"
+
+gen_hosts() {
+  local enabled apply output
+  config_load "$CONFIG"
+
+  config_get enabled config enabled 0
+  [ "$enabled" = "1" ] || return 0
+
+  config_get apply  config apply_to_dnsmasq 0
+  config_get output config output_file "/tmp/hosts/intranet_host.hosts"
+
+  mkdir -p "$(dirname "$output")" || return 0
+  : > "$output" || return 0
+
+  config_foreach write_host host "$output"
+}
+
+write_host() {
+  local section="$1"
+  local output="$2"
+  local en name mac ip note
+
+  config_get en   "$section" enabled 1
+  [ "$en" = "1" ] || return 0
+
+  config_get name "$section" name
+  config_get ip   "$section" ip
+  config_get mac  "$section" mac
+  config_get note "$section" note
+
+  [ -n "$ip" ] && [ -n "$name" ] || return 0
+
+  # hosts format: IP hostname # MAC note
+  echo "$ip $name # $mac $note" >> "$output"
+}
+
+start() {
+  gen_hosts
+}
+
+reload() {
+  gen_hosts
+
+  local apply
+  config_load "$CONFIG"
+  config_get apply config apply_to_dnsmasq 0
+  [ "$apply" = "1" ] && /etc/init.d/dnsmasq reload >/dev/null 2>&1 || true
+}
+

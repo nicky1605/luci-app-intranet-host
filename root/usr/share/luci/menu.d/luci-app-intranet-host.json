@@ -1,0 +1,14 @@
+{
+  "admin/network/intranet-host": {
+    "title": "Intranet Hosts",
+    "order": 90,
+    "action": {
+      "type": "view",
+      "path": "intranet-host/hosts"
+    },
+    "depends": {
+      "acl": [ "luci-app-intranet-host" ]
+    }
+  }
+}
+
